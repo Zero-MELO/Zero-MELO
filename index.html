@@ -1,88 +1,600 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zero-MELO: Paper Page</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="Zero-MELO: Test-Time Evidence Calibration with Multimodal LLMs for Zero-Shot Micro-Gesture Recognition">
+  <meta name="description" content="Zero-MELO is a training-free MLLM framework for zero-shot micro-gesture recognition that addresses insufficient localized evidence and prior biases via cue-guided tree search and dual-reference NLL calibration.">
+  <meta name="keywords" content="Micro-Gesture Recognition, Zero-Shot Learning, Multimodal LLM, Test-Time Calibration, Video Understanding, Gesture Recognition, MLLM, LLM">
+  <meta name="author" content="Anonymous Authors">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Zero-MELO">
+  <meta property="og:title" content="Zero-MELO: Test-Time Evidence Calibration with Multimodal LLMs for Zero-Shot Micro-Gesture Recognition">
+  <meta property="og:description" content="A training-free MLLM framework for zero-shot micro-gesture recognition via cue-guided evidence search and test-time calibration.">
+  <meta property="article:published_time" content="2026-01-01T00:00:00.000Z">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="Micro-Gesture Recognition">
+  <meta property="article:tag" content="Zero-Shot Learning">
+
+  <!-- Academic/Research Specific -->
+  <meta name="citation_title" content="Zero-MELO: Test-Time Evidence Calibration with Multimodal LLMs for Zero-Shot Micro-Gesture Recognition">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="ACM International Conference on Multimedia (ACM MM 2026)">
+  <meta name="citation_pdf_url" content="acmmm_main_text.pdf">
+
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#2563eb">
+  <meta name="msapplication-TileColor" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ajax.googleapis.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <title>Zero-MELO | ACM MM 2026</title>
+
+  <!-- Favicon and App Icons -->
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="apple-touch-icon" href="static/images/favicon.ico">
+
+  <!-- Critical CSS -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <!-- Non-critical CSS -->
+  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+
+  <noscript>
+    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Zero-MELO: Test-Time Evidence Calibration with Multimodal LLMs for Zero-Shot Micro-Gesture Recognition",
+    "description": "Zero-MELO is a training-free MLLM framework for zero-shot micro-gesture recognition that addresses insufficient localized evidence and prior biases via cue-guided tree search and dual-reference NLL calibration.",
+    "datePublished": "2026-01-01",
+    "publisher": {
+      "@type": "Organization",
+      "name": "ACM International Conference on Multimedia"
+    },
+    "keywords": ["Micro-Gesture Recognition", "Zero-Shot Learning", "Multimodal LLM", "Test-Time Calibration", "Gesture Recognition"],
+    "abstract": "Micro-gesture recognition remains fundamentally challenging due to subtle motion patterns, long-tailed label distributions, and open-set gesture semantics. While Multimodal Large Language Models (MLLMs) exhibit broad zero-shot capability, we find their direct application to MGR yields poor performance. Through a two-view analysis, we identify two core bottlenecks: insufficient localized motion evidence under standard prompting, and severe language and appearance prior biases in NLL-based label scoring. We propose Zero-MELO, a training-free MLLM framework that addresses these issues via test-time evidence calibration. Zero-MELO couples a cue-guided tree search mechanism with a dual-reference NLL calibration module and a label-conditioned multi-cue fusion strategy. Extensive experiments on iMiGUE and MA52 demonstrate consistent and significant improvements over vanilla MLLMs and representative test-time baselines.",
+    "isAccessibleForFree": true
+  }
+  </script>
+
   <style>
-    body {
-      max-width: 900px;
-      margin: 40px auto;
-      padding: 0 20px;
-      font-family: Arial, sans-serif;
+    .contribution-list {
+      text-align: left;
+      margin-top: 1rem;
+    }
+    .contribution-list li {
+      margin-bottom: 0.75rem;
       line-height: 1.6;
-      color: #222;
     }
-    h1, h2 {
-      line-height: 1.25;
+    .method-section {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid #2563eb;
     }
-    .authors, .links {
-      margin: 12px 0;
+    .method-section h4 {
+      font-weight: 700;
+      color: #1e40af;
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
     }
-    .button {
-      display: inline-block;
-      margin-right: 10px;
-      margin-top: 8px;
-      padding: 8px 14px;
-      border: 1px solid #ccc;
+    .results-table {
+      margin: 0 auto;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .results-table th, .results-table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e2e8f0;
+      text-align: center;
+    }
+    .results-table th {
+      background: #1e40af;
+      color: white;
+      font-weight: 600;
+    }
+    .results-table tr:nth-child(even) {
+      background: #f1f5f9;
+    }
+    .results-table .highlight-row {
+      background: #dbeafe !important;
+      font-weight: 700;
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-top: 0.75rem;
+    }
+    .keyword-tag {
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .section-divider {
+      border: none;
+      border-top: 1px solid #e2e8f0;
+      margin: 0;
+    }
+    .figure-container {
+      margin: 1.5rem 0;
+      text-align: center;
+    }
+    .figure-container iframe {
+      border: none;
+      display: block;
+      margin: 0 auto;
       border-radius: 8px;
-      text-decoration: none;
-      color: #111;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
     }
-    .hero-img {
+    .figure-caption {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      color: #475569;
+      line-height: 1.6;
+      text-align: left;
+      max-width: 90%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .figure-caption strong {
+      color: #1e293b;
+    }
+    .subfig-grid {
+      display: grid;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .subfig-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .subfig-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .subfig-item {
+      text-align: center;
+    }
+    .subfig-item iframe {
+      border: none;
       width: 100%;
-      border-radius: 10px;
-      margin: 20px 0;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     }
-    pre {
-      background: #f6f6f6;
-      padding: 12px;
-      border-radius: 8px;
-      overflow-x: auto;
+    .subfig-label {
+      margin-top: 0.4rem;
+      font-size: 0.85rem;
+      color: #64748b;
+      font-style: italic;
+    }
+    @media (max-width: 768px) {
+      .subfig-grid.cols-3 { grid-template-columns: 1fr; }
+      .subfig-grid.cols-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <h1>Zero-MELO: Test-Time Evidence Calibration with Multimodal LLMs for Zero-Shot Micro-Gesture Recognition</h1>
 
-  <div class="authors">
-    ANONYMOUS AUTHORS
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">Zero-MELO: Test-Time Evidence Calibration with Multimodal LLMs for Zero-Shot Micro-Gesture Recognition</h1>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Anonymous Authors</span>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">ACM International Conference on Multimedia (ACM MM 2026)<br>Rio de Janeiro, Brazil, November 10–14, 2026</span>
+            </div>
+
+            <div class="tag-list">
+              <span class="keyword-tag">Micro-Gesture Recognition</span>
+              <span class="keyword-tag">Zero-Shot Learning</span>
+              <span class="keyword-tag">Multimodal LLM</span>
+              <span class="keyword-tag">Test-Time Calibration</span>
+              <span class="keyword-tag">Video Understanding</span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="acmmm_main_text.pdf" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+
+              <span class="link-block">
+                <a href="acmmm_supplementary_material.pdf" target="_blank"
+                class="external-link button is-normal is-rounded is-dark">
+                <span class="icon">
+                  <i class="fas fa-file-pdf"></i>
+                </span>
+                <span>Supplementary</span>
+              </a>
+            </span>
+
+            <span class="link-block">
+              <a href="https://github.com/YOUR_REPO_HERE" target="_blank"
+              class="external-link button is-normal is-rounded is-dark">
+              <span class="icon">
+                <i class="fab fa-github"></i>
+              </span>
+              <span>Code (coming soon)</span>
+            </a>
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
+</div>
+</div>
+</section>
 
-  <div>
-    ACM MM 2026
+
+<!-- Teaser: Figure 1 -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <div class="figure-container">
+        <img src="static/images/fig1/fig1-1.png"
+             alt="Comparison between existing methods and Zero-MELO"
+             style="width:100%; border-radius:8px; box-shadow:0 2px 12px rgba(0,0,0,0.08);">
+        <p class="figure-caption">
+          <strong>Figure 1: Comparison between existing methods and Zero-MELO.</strong>
+          Given input video clips and a question, the target is to predict the correct label in MGR.
+          Compared to the single-pass forward inference of other MLLMs, Zero-MELO can utilize
+          relevant local evidence and predict the correct label via calibration at inference time.
+        </p>
+      </div>
+    </div>
   </div>
+</section>
+<!-- End Teaser -->
 
-  <div class="links">
-    <a class="button" href="paper.pdf">Paper</a>
-    <a class="button" href="https://arxiv.org/abs/xxxx.xxxxx">arXiv</a>
-    <a class="button" href="https://github.com/yourname/yourrepo">Code</a>
-    <a class="button" href="#bibtex">BibTeX</a>
+<!-- Paper abstract -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Micro-gestures (MGs) are subtle, short-duration, spatially localized human movements that serve as key indicators of underlying behavioral and affective states. Micro-gesture recognition (MGR) remains fundamentally challenging due to substantial cross-subject variability, long-tailed label distributions, and continuously evolving open-set gesture semantics. While Multimodal Large Language Models (MLLMs) exhibit strong zero-shot capability across diverse tasks, directly applying them to MGR yields poor performance. Through a two-view analysis combining token-level visual attribution and NLL-based label scoring, we identify two core bottlenecks: (1) <strong>insufficient localized motion evidence</strong> — MLLMs under standard prompting fail to consistently attend to the truly decisive, motion-critical regions; and (2) <strong>prior-driven score bias</strong> — language and appearance priors cause prediction collapse toward a few dominant labels, overriding the actual visual input.
+          </p>
+          <p>
+            We propose <strong>Zero-MELO</strong>, a training-free MLLM framework for zero-shot MGR that addresses these bottlenecks via test-time evidence calibration. Zero-MELO incorporates three complementary modules: a <em>cue-guided tree search</em> that acquires zoomed local views from semantically meaningful body regions, a <em>dual-reference NLL calibration</em> module using blank and lowrank inputs to mitigate language and appearance biases, and a <em>label-conditioned multi-cue fusion</em> strategy that aggregates global and local calibrated evidence for robust final prediction. Extensive experiments on iMiGUE and MA52 show that Zero-MELO consistently and significantly outperforms vanilla MLLMs and representative test-time baselines, achieving state-of-the-art zero-shot MGR performance.
+          </p>
+        </div>
+      </div>
+    </div>
   </div>
+</section>
+<!-- End paper abstract -->
 
-  <img class="hero-img" src="teaser.png" alt="Teaser figure" />
 
-  <h2>Abstract</h2>
-  <p>
-    Put your abstract here.
-  </p>
+<!-- Key Contributions -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Key Contributions</h2>
+        <div class="content has-text-justified">
+          <ol class="contribution-list">
+            <li>
+              <strong>Two-view failure analysis of MLLMs on MGR.</strong> We revisit why vanilla MLLMs perform poorly on micro-gesture recognition and quantitatively show that the bottleneck is not solely limited model capacity, but is largely caused by <em>insufficient localized evidence</em> and <em>severe score biases</em> driven by language and motion-agnostic appearances.
+            </li>
+            <li>
+              <strong>Test-time reasoning expansion for zero-shot MGR.</strong> We demonstrate that enhancing evidence exploration and aggregation at inference time can effectively reveal the latent capability of MLLMs, motivating test-time compute as a principled solution for zero-shot MGR.
+            </li>
+            <li>
+              <strong>Zero-MELO framework.</strong> We propose a training-free MLLM framework that couples cue-guided zoom search with dual-reference calibration to address missing local evidence and prior-driven score bias, together with a cue-conditioned evidence fusion strategy enabling robust multi-cue recognition.
+            </li>
+            <li>
+              <strong>State-of-the-art performance.</strong> Extensive experiments on iMiGUE and MA52 show that Zero-MELO consistently improves over standard MLLM inference by large margins, suggesting that limitations of current MLLMs on MGR are highly related to insufficient localized evidence and severe biases.
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End Key Contributions -->
 
-  <h2>Method</h2>
-  <p>
-    Briefly explain your method, contributions, and key ideas.
-  </p>
+<hr class="section-divider">
 
-  <h2>Results</h2>
-  <p>
-    Add qualitative and quantitative highlights here.
-  </p>
+<!-- Two-View Analysis -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Why Do MLLMs Struggle with MGR?</h2>
+    <p class="has-text-centered" style="margin-bottom: 1.5rem; color: #64748b;">
+      A two-view analysis reveals that MLLM failures stem from two complementary and diagnosable bottlenecks.
+    </p>
 
-  <h2 id="bibtex">BibTeX</h2>
-  <pre>@inproceedings{yourkey2026,
-  title={Zero-MELO: ...},
-  author={...},
-  booktitle={Proceedings of ACM Multimedia},
-  year={2026}
-}</pre>
-</body>
+    <!-- Bottleneck 1: Insufficient local evidence -->
+    <h3 class="title is-5" style="margin-bottom:0.75rem;">Bottleneck 1: Insufficient Localized Motion Evidence</h3>
+    <div class="content has-text-justified" style="margin-bottom: 1rem;">
+      <p>
+        We analyze vanilla MLLM inference using <strong>Token Activation Maps (TAM)</strong> for token-level visual attribution.
+        Even when the model partially captures the correct semantics, it fails to consistently attend to
+        the truly decisive motion phase. As shown below for the gesture <em>Pressing lips</em>, highlighted
+        regions are not consistently grounded on the lip area across three successive generated tokens —
+        naive single-pass MLLM cannot capture compact motion-centric local evidence.
+      </p>
+    </div>
+
+    <div class="subfig-grid cols-3">
+      <div class="subfig-item">
+        <img src="static/images/fig3/fig3a-1.png" alt="TAM token 1" style="width:100%; border-radius:6px; box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+        <p class="subfig-label">(a) Token activation map — generated token 1</p>
+      </div>
+      <div class="subfig-item">
+        <img src="static/images/fig3/fig3b-1.png" alt="TAM token 2" style="width:100%; border-radius:6px; box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+        <p class="subfig-label">(b) Token activation map — generated token 2</p>
+      </div>
+      <div class="subfig-item">
+        <img src="static/images/fig3/fig3c-1.png" alt="TAM token 3" style="width:100%; border-radius:6px; box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+        <p class="subfig-label">(c) Token activation map — generated token 3</p>
+      </div>
+    </div>
+    <p class="figure-caption" style="margin-top:0.5rem; margin-bottom:2.5rem;">
+      <strong>Figure 3: TAM visualization of a failure case for the gesture <em>Pressing lips</em>.</strong>
+      The wrong prediction is <em>Bulging face, deep breath</em>. The highlighted regions are not consistently
+      grounded on the lip area or the most discriminative motion phase, indicating that naive single-pass MLLM
+      fails to capture compact motion-centric local evidence.
+    </p>
+
+    <!-- Bottleneck 2: Prior-driven score bias -->
+    <h3 class="title is-5" style="margin-bottom:0.75rem;">Bottleneck 2: Prior-Driven Score Bias</h3>
+    <div class="content has-text-justified" style="margin-bottom: 1rem;">
+      <p>
+        An NLL-based analysis further reveals a strong language prior bias: when visual input is removed,
+        the model continues to produce confident predictions. Under free-form generation, a large portion
+        of test clips collapses to a few dominant labels, and this pattern is consistent across multiple MLLMs.
+      </p>
+    </div>
+
+    <div class="subfig-grid cols-2">
+      <div class="subfig-item">
+        <img src="static/images/fig4/fig4a-1.png" alt="Prediction distribution vs ground truth" style="width:100%; border-radius:6px; box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+        <p class="subfig-label">(a) Qwen2.5-VL Top-1 predictions vs. ground-truth distribution on iMiGUE</p>
+      </div>
+      <div class="subfig-item">
+        <img src="static/images/fig4/fig4b-1.png" alt="Prediction collapse across models" style="width:100%; border-radius:6px; box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+        <p class="subfig-label">(b) Prediction collapse severity across different vanilla MLLMs</p>
+      </div>
+    </div>
+    <p class="figure-caption" style="margin-top:0.5rem;">
+      <strong>Figure 4: Failure analysis of the prompt-based free-form generation on iMiGUE.</strong>
+      (a) A large portion of test clips maps to a few dominant labels — the visual input is often insufficient
+      to override the language bias. (b) This prediction-collapse pattern is observed across multiple MLLMs,
+      with GPT-4o mini collapsing 82.5% of predictions to the majority Top-1 label.
+    </p>
+  </div>
+</section>
+<!-- End Two-View Analysis -->
+
+<hr class="section-divider">
+
+<!-- Method -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Method: Zero-MELO</h2>
+    <p class="has-text-centered" style="margin-bottom: 1.5rem; color: #64748b;">
+      Zero-MELO consists of three key modules operating at test time, requiring no additional training.
+    </p>
+
+    <div class="figure-container">
+      <img src="static/images/fig2/fig2-1.png"
+           alt="Overall algorithm of Zero-MELO"
+           style="width:100%; border-radius:8px; box-shadow:0 2px 12px rgba(0,0,0,0.08);">
+      <p class="figure-caption">
+        <strong>Figure 2: The overall algorithm of Zero-MELO.</strong>
+        It mainly consists of three key modules: the cue-guided search (Sec. 3.3), the test-time calibration
+        (Sec. 3.4), and the multi-cue fusion (Sec. 3.5). The global video input will first be fed to the MLLM
+        for global inference. Then, the model will acquire local evidence via the cue-guided tree search.
+        Next, the test-time calibration will be conducted, and the calibrated scores will be yielded.
+        Based on the global and local calibrated scores, the multi-cue fusion contributes to the final prediction.
+      </p>
+    </div>
+
+    <div class="method-section">
+      <h4>1. Cue-Guided Tree Search</h4>
+      <p>
+        Given an input video clip and a set of semantic cues (e.g., "pay attention to the lips", "pay attention to the hands"), Zero-MELO performs a cue-guided tree search over anchor frames sampled from the clip. For each cue, high-confidence spatial proposals are returned per anchor, aggregated across anchors via robust cross-anchor aggregation, and cropped to yield a temporally-stable zoomed local view. This design adapts zoom-search to video MGR via motion-aware temporal selection, anchor-based localization, and cross-anchor robust aggregation.
+      </p>
+    </div>
+
+    <div class="method-section">
+      <h4>2. Dual-Reference NLL-Based Test-Time Calibration</h4>
+      <p>
+        To mitigate the two complementary biases identified in our analysis, we introduce a dual-reference calibration module. For any input view <em>x</em>, calibration computes the NLL relative to two controlled references: a <em>blank calibration input</em> x<sub>b</sub> (masked video, suppressing visual content to expose language prior) and a <em>lowrank calibration input</em> x<sub>r</sub> (static repeated frame, preserving appearance but removing motion). The calibrated NLL subtracts these reference scores, yielding a bias-corrected energy that focuses on genuine motion-discriminative visual evidence.
+      </p>
+    </div>
+
+    <div class="method-section">
+      <h4>3. Label-Conditioned Multi-Cue Fusion</h4>
+      <p>
+        Not all cues are semantically compatible with every label (e.g., a "hands" cue is irrelevant for a face-centric gesture). Zero-MELO uses a label-conditioned normalized fusion strategy that selects compatible cues per label based on body-part semantics, and aggregates calibrated local evidence with the global branch via family-weighted averaging. This avoids branch selection failures and enables robust multi-cue decisions under shared global context.
+      </p>
+    </div>
+  </div>
+</section>
+<!-- End Method -->
+
+
+<!-- Results -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Experimental Results</h2>
+    <p class="has-text-centered" style="margin-bottom: 1.5rem; color: #64748b;">
+      Zero-shot performance on iMiGUE (test set) and MA52 (validation set). Backbone: Qwen2.5-VL-7B.
+    </p>
+
+    <div class="table-container" style="overflow-x: auto;">
+      <table class="results-table">
+        <thead>
+          <tr>
+            <th rowspan="2" style="vertical-align: middle;">Method</th>
+            <th colspan="3">iMiGUE</th>
+            <th colspan="3">MA52</th>
+          </tr>
+          <tr>
+            <th>mCA@1</th>
+            <th>mCA@5</th>
+            <th>MF1</th>
+            <th>mCA@1</th>
+            <th>mCA@5</th>
+            <th>MF1</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="7" style="text-align:left; background:#f1f5f9; font-style:italic; padding-left:1rem; font-weight:600;">Prompt-based Zero-shot</td>
+          </tr>
+          <tr><td>GPT-4o mini</td><td>0.1113</td><td>0.3392</td><td>0.0699</td><td>0.0576</td><td>0.2362</td><td>0.0363</td></tr>
+          <tr><td>Gemini2.5-Flash</td><td>0.1917</td><td>0.3689</td><td>0.1367</td><td>0.1666</td><td>0.3072</td><td>0.1217</td></tr>
+          <tr><td>InternVL3.5-8B</td><td>0.2034</td><td>0.4358</td><td>0.0927</td><td>0.1796</td><td>0.3677</td><td>0.0914</td></tr>
+          <tr><td>Qwen2.5-VL-7B</td><td>0.1615</td><td>0.4101</td><td>0.0728</td><td>0.1020</td><td>0.3133</td><td>0.0680</td></tr>
+          <tr>
+            <td colspan="7" style="text-align:left; background:#f1f5f9; font-style:italic; padding-left:1rem; font-weight:600;">NLL-Based</td>
+          </tr>
+          <tr><td>Qwen2.5-VL-7B</td><td>0.0523</td><td>0.2524</td><td>0.0072</td><td>0.1178</td><td>0.3299</td><td>0.0714</td></tr>
+          <tr>
+            <td colspan="7" style="text-align:left; background:#f1f5f9; font-style:italic; padding-left:1rem; font-weight:600;">Test-Time Methods (Qwen2.5-VL backbone)</td>
+          </tr>
+          <tr><td>ZoomEye</td><td>0.0760</td><td>0.2340</td><td>0.0326</td><td>0.1185</td><td>0.3508</td><td>0.0723</td></tr>
+          <tr><td>VCD</td><td>0.2077</td><td>0.4717</td><td>0.1045</td><td>0.1516</td><td>0.3364</td><td>0.0888</td></tr>
+          <tr class="highlight-row">
+            <td><strong>Zero-MELO (Ours)</strong></td>
+            <td><strong>0.2684</strong></td>
+            <td><strong>0.5775</strong></td>
+            <td><strong>0.1325</strong></td>
+            <td><strong>0.2210</strong></td>
+            <td><strong>0.4359</strong></td>
+            <td><strong>0.1221</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="has-text-centered" style="margin-top: 1.5rem; color: #64748b; font-size: 0.9rem;">
+      Zero-MELO improves mean-class accuracy from 16.15% to 26.84% on iMiGUE and from 10.20% to 22.10% on MA52 over the Qwen2.5-VL backbone.
+    </p>
+  </div>
+</section>
+<!-- End Results -->
+
+<hr class="section-divider">
+
+<!-- Case Study -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Case Study</h2>
+    <p class="has-text-centered" style="margin-bottom: 1.5rem; color: #64748b;">
+      Qualitative examples illustrating the complementary roles of the three Zero-MELO components.
+    </p>
+    <div class="figure-container">
+      <img src="static/images/fig5/fig5-1.png"
+           alt="Case study of Zero-MELO"
+           style="width:100%; border-radius:8px; box-shadow:0 2px 12px rgba(0,0,0,0.08);">
+      <p class="figure-caption">
+        <strong>Figure 5: Case study of Zero-MELO.</strong>
+        Each panel shows the global video clip, the zoomed-in view of the most supportive cue, and the
+        trajectory of the prediction Top-1 across global inference, calibration, and final multi-cue fusion.
+        Cases (a), (b), (c) are successful examples: calibration mitigates prior bias, tree search identifies
+        discriminative local evidence, and multi-cue fusion consolidates cue-specific evidence to improve
+        final recognition. Case (d) is a failure case where the hand crop fails to retain sufficient
+        object-related evidence, causing cue-conditioned fusion to over-emphasize the local cue.
+      </p>
+    </div>
+  </div>
+</section>
+<!-- End Case Study -->
+
+<hr class="section-divider">
+
+<!--BibTex citation -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <div class="bibtex-header">
+      <h2 class="title">BibTeX</h2>
+      <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+        <i class="fas fa-copy"></i>
+        <span class="copy-text">Copy</span>
+      </button>
+    </div>
+    <pre id="bibtex-code"><code>@inproceedings{zeromelo2026,
+  title     = {Zero-MELO: Test-Time Evidence Calibration with Multimodal LLMs
+               for Zero-Shot Micro-Gesture Recognition},
+  author    = {Anonymous Authors},
+  booktitle = {Proceedings of the 32nd ACM International Conference on Multimedia},
+  year      = {2026},
+  address   = {Rio de Janeiro, Brazil}
+}</code></pre>
+  </div>
+</section>
+<!--End BibTex citation -->
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  </body>
 </html>
