@@ -6,7 +6,7 @@
 
   <!-- Primary Meta Tags -->
   <meta name="title" content="Zero-MELO: Test-Time Evidence Calibration with Multimodal LLMs for Zero-Shot Micro-Gesture Recognition">
-  <meta name="description" content="Zero-MELO is a training-free MLLM framework for zero-shot micro-gesture recognition that addresses insufficient localized evidence and prior biases via cue-guided tree search and dual-reference NLL calibration.">
+  <meta name="description" content="Zero-MELO is a training-free MLLM framework for zero-shot micro-gesture recognition. We diagnose MLLM failures in the NLL space and address two bottlenecks—insufficient localized evidence and severe score biases—via cue-guided tree search and dual-reference NLL calibration, achieving 26.84% mCA@1 on iMiGUE.">
   <meta name="keywords" content="Micro-Gesture Recognition, Zero-Shot Learning, Multimodal LLM, Test-Time Calibration, Video Understanding, Gesture Recognition, MLLM, LLM">
   <meta name="author" content="Anonymous Authors">
   <meta name="robots" content="index, follow">
@@ -85,7 +85,7 @@
       "name": "ACM International Conference on Multimedia"
     },
     "keywords": ["Micro-Gesture Recognition", "Zero-Shot Learning", "Multimodal LLM", "Test-Time Calibration", "Gesture Recognition"],
-    "abstract": "Micro-gesture recognition remains fundamentally challenging due to subtle motion patterns, long-tailed label distributions, and open-set gesture semantics. While Multimodal Large Language Models (MLLMs) exhibit broad zero-shot capability, we find their direct application to MGR yields poor performance. Through a two-view analysis, we identify two core bottlenecks: insufficient localized motion evidence under standard prompting, and severe language and appearance prior biases in NLL-based label scoring. We propose Zero-MELO, a training-free MLLM framework that addresses these issues via test-time evidence calibration. Zero-MELO couples a cue-guided tree search mechanism with a dual-reference NLL calibration module and a label-conditioned multi-cue fusion strategy. Extensive experiments on iMiGUE and MA52 demonstrate consistent and significant improvements over vanilla MLLMs and representative test-time baselines.",
+    "abstract": "While MLLMs excel in general video understanding, their capability in fine-grained and motion-centric tasks remains limited, particularly for micro-gesture recognition (MGR). We hypothesize that the motion-sensitive representation ability of MLLMs is constrained by single-pass forward inference, and diagnose zero-shot MGR errors in the NLL space. We observe two bottlenecks: 1) insufficient localized evidence and 2) severe score biases driven by language and motion-agnostic appearances. We propose Zero-MELO, a training-free MLLM framework that addresses these via a tree search mechanism for localized evidence, a dual-reference test-time calibration module, and a multi-cue fusion strategy. Our framework achieves 26.84% mCA@1 on iMiGUE and 22.10% on MA52, significantly outperforming the Qwen2.5-VL baseline.",
     "isAccessibleForFree": true
   }
   </script>
@@ -259,7 +259,7 @@
             </span>
 
             <span class="link-block">
-              <a href="https://github.com/YOUR_REPO_HERE" target="_blank"
+              <a href="https://github.com/Zero-MELO/Zero-MELO" target="_blank"
               class="external-link button is-normal is-rounded is-dark">
               <span class="icon">
                 <i class="fab fa-github"></i>
@@ -304,10 +304,10 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            Micro-gestures (MGs) are subtle, short-duration, spatially localized human movements that serve as key indicators of underlying behavioral and affective states. Micro-gesture recognition (MGR) remains fundamentally challenging due to substantial cross-subject variability, long-tailed label distributions, and continuously evolving open-set gesture semantics. While Multimodal Large Language Models (MLLMs) exhibit strong zero-shot capability across diverse tasks, directly applying them to MGR yields poor performance. Through a two-view analysis combining token-level visual attribution and NLL-based label scoring, we identify two core bottlenecks: (1) <strong>insufficient localized motion evidence</strong> — MLLMs under standard prompting fail to consistently attend to the truly decisive, motion-critical regions; and (2) <strong>prior-driven score bias</strong> — language and appearance priors cause prediction collapse toward a few dominant labels, overriding the actual visual input.
+            While Multi-modal Large Language Models (MLLMs) excel in general video understanding, their capability in fine-grained and motion-centric tasks remains limited. This limitation is particularly critical in micro-gesture recognition (MGR), where <strong>micro-gestures (MG)</strong>—subtle, short-duration, and spatially localized human movements—serve as key discriminative signals for implicit affective analysis, yet are easily neglected following common prompting practices. Although MGR has been intensively studied by many discriminative approaches, the use of MLLMs on MGR is underexplored, with notably poor performance. We hypothesize that the motion-sensitive representation ability of MLLMs is constrained by its inherent single-pass forward inference, which can be substantially enhanced through carefully designed test-time guidance.
           </p>
           <p>
-            We propose <strong>Zero-MELO</strong>, a training-free MLLM framework for zero-shot MGR that addresses these bottlenecks via test-time evidence calibration. Zero-MELO incorporates three complementary modules: a <em>cue-guided tree search</em> that acquires zoomed local views from semantically meaningful body regions, a <em>dual-reference NLL calibration</em> module using blank and lowrank inputs to mitigate language and appearance biases, and a <em>label-conditioned multi-cue fusion</em> strategy that aggregates global and local calibrated evidence for robust final prediction. Extensive experiments on iMiGUE and MA52 show that Zero-MELO consistently and significantly outperforms vanilla MLLMs and representative test-time baselines, achieving state-of-the-art zero-shot MGR performance.
+            Motivated by this, building on our prior findings regarding temporal insensitivity in Video LLMs, we diagnose zero-shot MGR errors in the Negative Log-Likelihood (NLL) space. We observe that MLLMs suffer from two bottlenecks: 1) <strong>insufficient localized evidence</strong> and 2) <strong>severe score biases</strong> driven by language and motion-agnostic appearances. Thus, we propose a novel test-time evidence calibration framework that improves both reasoning details and prediction reliability. Specifically, we introduce a tree search mechanism to progressively acquire localized, fine-grained visual evidence, coupled with a test-time calibration module to mitigate score biases. The multi-cue fusion module then integrates evidence from multiple cues without relying on a single cue for final prediction. Our framework achieves a mean-class accuracy of 26.84% on iMiGUE and 22.10% on MA52, significantly outperforming the Qwen2.5-VL baseline that produces 16.15% and 10.20%, respectively.
           </p>
         </div>
       </div>
