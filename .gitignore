@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Run outputs, caches and logs
+outputs/
+single_sample_outputs/
+*.out
+*.log
+
+# Data and model weights are not part of the repository
+iMiGUE_processed_data/
+*.mp4
+!static/videos/*.mp4
+*.tar
+*.zip
+*.safetensors

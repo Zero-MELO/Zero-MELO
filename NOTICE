@@ -1,0 +1,20 @@
+Zero-MELO
+Copyright 2026 Chengyan Wang, Hanliang Xie, Yueyi Yang, Haoyu Chen
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This software includes code adapted from ZoomEye:
+  ZoomEye
+  https://github.com/om-ai-lab/ZoomEye
+  Copyright 2024 Hangzhou Om AI Technology Ltd.
+  Licensed under the Apache License, Version 2.0.
+
+  ZoomEye accompanies:
+  ZoomEye: Enhancing Multimodal LLMs with Human-Like Zooming Capabilities
+  through Tree-Based Image Exploration. Haozhan Shen, Kangjia Zhao, Tiancheng
+  Zhao, Ruochen Xu, Zilun Zhang, Mingwei Zhu, and Jianwei Yin. EMNLP 2025,
+  pages 6602-6618. https://doi.org/10.18653/v1/2025.emnlp-main.335
+
+The files in zero_melo/ (pipeline.py, qwen_model.py, tree.py, utils.py) are
+derived from ZoomEye/zoom_eye.py, ZoomEye/zoom_model_qwenvl.py,
+ZoomEye/tree.py and ZoomEye/utils.py and were modified for Zero-MELO.
