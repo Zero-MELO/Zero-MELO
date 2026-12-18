@@ -1,7 +1,7 @@
 # Adapted from ZoomEye (https://github.com/om-ai-lab/ZoomEye),
 # Copyright 2024 Hangzhou Om AI Technology Ltd., Apache License 2.0.
-# Modified for Zero-MELO, Copyright 2026 Chengyan Wang, Hanliang Xie, Yueyi Yang,
-# Haoyu Chen. Licensed under the Apache License, Version 2.0; see LICENSE and NOTICE.
+# Modified for Zero-MELO, Copyright 2026 University of Oulu.
+# Licensed under the Apache License, Version 2.0; see LICENSE and NOTICE.
 from copy import deepcopy
 
 from PIL import Image
